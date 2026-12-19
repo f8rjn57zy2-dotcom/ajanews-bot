@@ -12,7 +12,7 @@ CHAT_ID = os.environ["CHAT_ID"].strip()
 STATE_FILE = "state.json"
 
 CHANNELS = [
-  CHANNELS = [
+
     ("الجزيرة", "AJArabic"),
     ("نايا - NAYA", "naya_foriraq"),
     ("العربية", "Alarabiya"),
