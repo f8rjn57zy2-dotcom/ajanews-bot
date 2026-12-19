@@ -122,7 +122,7 @@ def main():
         for msg_id, latest in posts:
             if msg_id in seen:
                 continue
-          clean_text = re.sub(
+        clean_text = re.sub(
             r"(?:https?://|t\.me/|ara\.tv/|aje\.io/|aja\.me/)\S+",
             "",
             latest,
