@@ -2,15 +2,21 @@ name: AjaNews Watcher
 
 on:
   schedule:
-       - cron: "*/5 * * * *" 
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# تشغيل واحد فقط في نفس الوقت، والتشغيل التالي ينتظر دوره
+concurrency:
+  group: ajanews-watcher
+  cancel-in-progress: false
+
 jobs:
   run-bot:
     runs-on: ubuntu-latest
+    timeout-minutes: 70
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,8 +30,12 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
+          LOOP_SECONDS: "3300"
+          INTERVAL_SECONDS: "30"
         run: python bot.py
+
       - name: Commit and push state.json
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
