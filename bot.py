@@ -119,7 +119,7 @@ def main():
             print(f"[{channel}] baseline saved", flush=True)
             continue
 
-                    for msg_id, latest in posts:
+             for msg_id, latest in posts:
                 if msg_id in seen:
                     continue
                 clean_text = re.sub(
