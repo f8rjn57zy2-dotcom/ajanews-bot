@@ -12,6 +12,7 @@ CHAT_ID = os.environ["CHAT_ID"].strip()
 STATE_FILE = "state.json"
 
 CHANNELS = [
+  CHANNELS = [
     ("الجزيرة", "AJArabic"),
     ("نايا - NAYA", "naya_foriraq"),
     ("العربية", "Alarabiya"),
@@ -121,7 +122,7 @@ def main():
         for msg_id, latest in posts:
             if msg_id in seen:
                 continue
-            msg = f"📰 ({label})\n\n{latest[:1500]}"
+            msg = f"📰\n\n{latest[:1500]}"
             if send_telegram(msg):
                 history.append(msg_id)
                 seen.add(msg_id)
