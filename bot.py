@@ -12,7 +12,6 @@ CHAT_ID = os.environ["CHAT_ID"].strip()
 STATE_FILE = "state.json"
 
 CHANNELS = [
-
     ("الجزيرة", "AJArabic"),
     ("نايا - NAYA", "naya_foriraq"),
     ("العربية", "Alarabiya"),
@@ -82,7 +81,7 @@ def send_telegram(text):
     req = urllib.request.Request(url, data=payload)
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            body = resp.read().decode("utf-8", errors="replace")
+            resp.read()
             print(f"[tg] ok status={resp.status}", flush=True)
             return True
     except urllib.error.HTTPError as e:
@@ -119,24 +118,27 @@ def main():
             print(f"[{channel}] baseline saved", flush=True)
             continue
 
-             for msg_id, latest in posts:
-                if msg_id in seen:
-                    continue
-                clean_text = re.sub(
-                    r"(?:https?://|t\.me/|ara\.tv/|aje\.io/|aja\.me/)\S+",
-                    "",
-                    latest,
-                ).strip()
-                clean_text = re.sub(r"[ \t]{2,}", " ", clean_text)
-                clean_text = re.sub(r"\n{3,}", "\n\n", clean_text)
-                msg = f"عاجل | {clean_text[:1500]}"
-                if send_telegram(msg):
-                    history.append(msg_id)
-                    seen.add(msg_id)
-                    changed = True
-                    print(f"[{channel}] sent={msg_id}", flush=True)
+        for msg_id, latest in posts:
+            if msg_id in seen:
+                continue
+            clean_text = re.sub(
+                r"(?:https?://|t\.me/|ara\.tv/|aje\.io/|aja\.me/)\S+",
+                "",
+                latest,
+            ).strip()
+            clean_text = re.sub(r"[ \t]{2,}", " ", clean_text)
+            clean_text = re.sub(r"\n{3,}", "\n\n", clean_text)
+            if not clean_text:
+                continue
 
-            state[channel] = history[-50:]
+            msg = f"عاجل | {label}\n{clean_text[:1500]}"
+            if send_telegram(msg):
+                history.append(msg_id)
+                seen.add(msg_id)
+                changed = True
+                print(f"[{channel}] sent={msg_id}", flush=True)
+
+        state[channel] = history[-50:]
 
     if changed:
         save_state(state)
