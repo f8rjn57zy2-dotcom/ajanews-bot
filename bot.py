@@ -131,7 +131,7 @@ def main():
             if not clean_text:
                 continue
 
-            msg = f"عاجل | {label}\n{clean_text[:1500]}"
+            msg = f"عاجل | {clean_text[:1500]}"
             if send_telegram(msg):
                 history.append(msg_id)
                 seen.add(msg_id)
