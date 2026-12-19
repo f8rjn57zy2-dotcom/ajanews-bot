@@ -119,24 +119,24 @@ def main():
             print(f"[{channel}] baseline saved", flush=True)
             continue
 
-        for msg_id, latest in posts:
-            if msg_id in seen:
-                continue
-        clean_text = re.sub(
-            r"(?:https?://|t\.me/|ara\.tv/|aje\.io/|aja\.me/)\S+",
-            "",
-            latest,
-        ).strip()
-        clean_text = re.sub(r"[ \t]{2,}", " ", clean_text)
-        clean_text = re.sub(r"\n{3,}", "\n\n", clean_text)
-  msg = f"عاجل | {clean_text[:1500]}"
-            if send_telegram(msg):
-                history.append(msg_id)
-                seen.add(msg_id)
-                changed = True
-                print(f"[{channel}] sent={msg_id}", flush=True)
+                    for msg_id, latest in posts:
+                if msg_id in seen:
+                    continue
+                clean_text = re.sub(
+                    r"(?:https?://|t\.me/|ara\.tv/|aje\.io/|aja\.me/)\S+",
+                    "",
+                    latest,
+                ).strip()
+                clean_text = re.sub(r"[ \t]{2,}", " ", clean_text)
+                clean_text = re.sub(r"\n{3,}", "\n\n", clean_text)
+                msg = f"عاجل | {clean_text[:1500]}"
+                if send_telegram(msg):
+                    history.append(msg_id)
+                    seen.add(msg_id)
+                    changed = True
+                    print(f"[{channel}] sent={msg_id}", flush=True)
 
-        state[channel] = history[-50:]
+            state[channel] = history[-50:]
 
     if changed:
         save_state(state)
